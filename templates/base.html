@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MentiMath - Mental Math for SSC CGL{% endblock %}</title>
+  <meta name="description" content="Train your mental math for SSC CGL with premium drills, immersive analytics, and a fast study flow.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23f59e0b'/%3E%3Ctext x='50' y='62' font-size='42' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23081418'%3EMM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/effects.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  {% block extra_css %}{% endblock %}
+</head>
+<body data-page="{% block body_page %}app{% endblock %}">
+  <div class="loading-screen" id="loading-screen" aria-hidden="true">
+    <div class="loading-core">
+      <div class="loading-logo">MentiMath</div>
+      <div class="loading-wordmark" id="loading-wordmark">Initializing cognitive engine</div>
+    </div>
+    <div class="loading-progress">
+      <span class="loading-progress-fill" id="loading-progress-fill"></span>
+    </div>
+  </div>
+
+  <div class="page-transition-overlay"></div>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="/" class="nav-logo" aria-label="MentiMath home">
+        <span class="nav-logo-mark">MM</span>
+        <span class="nav-logo-text">MentiMath</span>
+      </a>
+
+      <div class="nav-center">
+        <a href="/" id="nav-home" class="nav-link">Home</a>
+        <a href="/playground" id="nav-playground" class="nav-link">Playground</a>
+        <a href="/learn" id="nav-learn" class="nav-link">Learn</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="mute-toggle" id="mute-toggle" type="button" aria-label="Toggle interface sound">
+          <span class="mute-on">Sound On</span>
+          <span class="mute-off">Sound Off</span>
+        </button>
+        <a href="/playground" class="btn btn-primary nav-cta">Start Training</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="/" class="mobile-nav-link" id="mobile-nav-home">
+      <span class="mobile-nav-icon">HM</span>
+      <span class="mobile-nav-label">Home</span>
+    </a>
+    <a href="/playground" class="mobile-nav-link" id="mobile-nav-playground">
+      <span class="mobile-nav-icon">PG</span>
+      <span class="mobile-nav-label">Playground</span>
+    </a>
+    <a href="/learn" class="mobile-nav-link" id="mobile-nav-learn">
+      <span class="mobile-nav-icon">LN</span>
+      <span class="mobile-nav-label">Learn</span>
+    </a>
+  </nav>
+
+  <script src="/static/js/three-scene.js" defer></script>
+  <script src="/static/js/gsap-animations.js" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

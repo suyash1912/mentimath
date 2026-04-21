@@ -1,0 +1,318 @@
+.cursor {
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  margin-top: -10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.7);
+  background: rgba(245, 158, 11, 0.15);
+  transition: width 0.18s ease, height 0.18s ease, margin 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.cursor-glow {
+  width: 120px;
+  height: 120px;
+  margin-left: -60px;
+  margin-top: -60px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.18), transparent 65%);
+  filter: blur(4px);
+}
+
+.cursor.is-hover {
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  margin-top: -24px;
+  border-color: rgba(6, 182, 212, 0.8);
+  background: rgba(6, 182, 212, 0.12);
+}
+
+.glass-card,
+.feature-card,
+.testi-card,
+.result-stat,
+.viz-card,
+.tab-content,
+.learn-sidebar,
+.stage-head,
+.setup-card,
+.overview-card,
+.question-card,
+.result-hero,
+.review-section,
+.flashcard-wrap {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.3) inset;
+}
+
+.glass-card::before,
+.feature-card::before,
+.testi-card::before,
+.result-stat::before,
+.viz-card::before,
+.tab-content::before,
+.learn-sidebar::before,
+.stage-head::before,
+.setup-card::before,
+.overview-card::before,
+.question-card::before,
+.result-hero::before,
+.review-section::before,
+.flashcard-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  opacity: 0.38;
+}
+
+.feature-card:hover,
+.testi-card:hover,
+.glass-card:hover,
+.result-stat:hover,
+.viz-card:hover,
+.tab-content:hover,
+.learn-sidebar:hover,
+.stage-head:hover,
+.setup-card:hover,
+.overview-card:hover,
+.question-card:hover,
+.result-hero:hover,
+.review-section:hover,
+.flashcard-wrap:hover {
+  box-shadow:
+    0 20px 60px rgba(245, 158, 11, 0.15),
+    0 1px 0 rgba(255, 255, 255, 0.15) inset;
+}
+
+.feature-card .card-shine,
+.testi-card .card-shine,
+.topic-chip .card-shine {
+  opacity: 1;
+}
+
+.btn-primary {
+  transform: translate3d(0, 0, 0);
+}
+
+.section-divider {
+  width: min(1180px, calc(100% - 40px));
+  height: 18px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+}
+
+.section-divider::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -24%;
+  width: 24%;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.7), rgba(245, 158, 11, 0.7), transparent);
+  transform: skewX(-20deg);
+}
+
+.divider-shine {
+  position: absolute;
+  inset: 0 auto 0 -30%;
+  width: 30%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.55), rgba(245, 158, 11, 0.55), transparent);
+}
+
+.option-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.4s ease;
+}
+
+.option-btn:hover::after {
+  left: 140%;
+}
+
+.question-card {
+  animation: borderBreath 3s ease-in-out infinite;
+}
+
+@keyframes borderBreath {
+  0%, 100% {
+    border-color: rgba(245, 158, 11, 0.2);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.05);
+  }
+
+  50% {
+    border-color: rgba(245, 158, 11, 0.5);
+    box-shadow: 0 0 40px rgba(245, 158, 11, 0.15), 0 0 80px rgba(245, 158, 11, 0.05);
+  }
+}
+
+.seg-progress {
+  display: flex;
+  gap: 4px;
+}
+
+.seg {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.seg.current {
+  background: var(--amber);
+  animation: pulse 1s ease infinite;
+}
+
+.seg.correct {
+  background: var(--green);
+}
+
+.seg.wrong {
+  background: var(--red);
+}
+
+.seg.skipped {
+  background: var(--amber);
+}
+
+.ui-flash {
+  position: fixed;
+  inset: 0;
+  background: rgba(239, 68, 68, 0.08);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 60;
+}
+
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.wrong-float {
+  position: absolute;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fca5a5;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.accordion-trigger {
+  cursor: pointer;
+}
+
+.accordion-content {
+  overflow: hidden;
+}
+
+.ring-timer {
+  position: relative;
+  width: 86px;
+  height: 86px;
+}
+
+.ring-timer svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 6;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.12s linear, stroke 0.2s ease;
+}
+
+.ring-time {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.ring-timer.is-alert {
+  animation: heartbeat 0.9s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  30% {
+    transform: scale(1.06);
+  }
+
+  60% {
+    transform: scale(0.98);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.95), rgba(6, 182, 212, 0.95));
+}
+
+body[data-touch="true"] .cursor,
+body[data-touch="true"] .cursor-glow {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .cursor,
+  .cursor-glow {
+    display: none;
+  }
+}

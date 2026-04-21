@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Learn - MentiMath{% endblock %}
+{% block body_page %}learn{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/learn.css">
+{% endblock %}
+
+{% block content %}
+<div class="learn-page">
+  <section class="learn-hero">
+    <div class="learn-kicker">
+      <span class="badge badge-cyan">Reference Library</span>
+      <span class="hero-note">Memory grids, recall cards, and clean revision flows in one premium deck.</span>
+    </div>
+    <h1>Memorize tables, powers, and roots inside a study space that actually feels worth using.</h1>
+    <p>Switch between scan mode and recall mode without losing context, and let motion help the memory session feel alive instead of static.</p>
+  </section>
+
+  <section class="learn-shell">
+    <aside class="learn-sidebar glass-card">
+      <div class="side-head">
+        <div>
+          <span class="section-chip">Browse</span>
+          <h2>Choose your memory lane</h2>
+        </div>
+        <p>Start with quick scanning in grid view or jump straight into flashcards for active recall.</p>
+      </div>
+
+      <div class="learn-tabs" role="tablist" aria-label="Reference tabs">
+        <button class="learn-tab active" type="button" data-tab="tables">Tables</button>
+        <button class="learn-tab" type="button" data-tab="squares">Squares</button>
+        <button class="learn-tab" type="button" data-tab="cubes">Cubes</button>
+        <button class="learn-tab" type="button" data-tab="sqrt">Square Roots</button>
+        <button class="learn-tab" type="button" data-tab="cbrt">Cube Roots</button>
+      </div>
+
+      <div class="learn-controls">
+        <label class="search-wrap" for="search-input">
+          <span class="search-label">Search current view</span>
+          <span class="search-icon">Search</span>
+          <input type="text" class="search-input" id="search-input" placeholder="Try 12, 144, square, cube...">
+        </label>
+
+        <div class="view-toggle">
+          <button class="vt-btn active" type="button" id="view-grid">Grid View</button>
+          <button class="vt-btn" type="button" id="view-flash">Flashcards</button>
+        </div>
+
+        <a href="/playground" class="btn btn-primary quick-link">Open Quick Quiz</a>
+      </div>
+
+      <div class="study-notes">
+        <div class="note-card">
+          <strong>Grid mode</strong>
+          <span>Best for scanning patterns and running high-volume visual revision.</span>
+        </div>
+        <div class="note-card">
+          <strong>Flashcard mode</strong>
+          <span>Best for testing recall under light pressure with flips, swipes, and session mastery tracking.</span>
+        </div>
+      </div>
+    </aside>
+
+    <section class="learn-stage">
+      <div class="stage-head glass-card">
+        <div>
+          <span class="section-chip">Active Topic</span>
+          <h2 id="active-topic-title">Tables</h2>
+        </div>
+        <div class="stage-summary">
+          <span class="summary-label">View</span>
+          <span class="summary-value" id="active-view-label">Grid</span>
+        </div>
+      </div>
+
+      <div class="grid-stage" id="grid-stage">
+        <div id="tab-tables" class="tab-content glass-card">
+          <div class="table-toolbar">
+            <div>
+              <div class="toolbar-label">Choose Table</div>
+              <div class="toolbar-copy">Shift between 1 and 30 and let the active table animate into place smoothly.</div>
+            </div>
+            <div class="table-selector" id="table-selector"></div>
+          </div>
+          <div class="table-display-wrap">
+            <div id="table-display" class="table-display"></div>
+          </div>
+        </div>
+
+        <div id="tab-squares" class="tab-content glass-card hidden">
+          <div class="toolbar-block">
+            <div class="toolbar-label">Squares</div>
+            <div class="toolbar-copy">Perfect squares from 1 to 50 laid out for clean visual scanning.</div>
+          </div>
+          <div id="squares-grid" class="reference-grid"></div>
+        </div>
+
+        <div id="tab-cubes" class="tab-content glass-card hidden">
+          <div class="toolbar-block">
+            <div class="toolbar-label">Cubes</div>
+            <div class="toolbar-copy">Cube values arranged for quick recall and pattern memorization.</div>
+          </div>
+          <div id="cubes-grid" class="reference-grid"></div>
+        </div>
+
+        <div id="tab-sqrt" class="tab-content glass-card hidden">
+          <div class="toolbar-block">
+            <div class="toolbar-label">Square Roots</div>
+            <div class="toolbar-copy">Perfect-square roots displayed as a memory board.</div>
+          </div>
+          <div id="sqrt-grid" class="reference-grid"></div>
+        </div>
+
+        <div id="tab-cbrt" class="tab-content glass-card hidden">
+          <div class="toolbar-block">
+            <div class="toolbar-label">Cube Roots</div>
+            <div class="toolbar-copy">Useful perfect-cube roots for competitive arithmetic speed.</div>
+          </div>
+          <div id="cbrt-grid" class="reference-grid"></div>
+        </div>
+      </div>
+
+      <div id="flashcard-view" class="flashcard-wrap glass-card hidden">
+        <div class="flash-meta">
+          <div>
+            <div class="toolbar-label">Flashcards</div>
+            <div class="toolbar-copy">Tap or swipe to reveal answers. Arrow keys work on desktop too.</div>
+          </div>
+          <div class="mastery-indicator">
+            <svg viewBox="0 0 80 80">
+              <circle class="mastery-ring-bg" cx="40" cy="40" r="30"></circle>
+              <circle class="mastery-ring-fill" cx="40" cy="40" r="30" id="mastery-ring-fill"></circle>
+            </svg>
+            <div class="mastery-center">
+              <span id="mastery-text">0%</span>
+              <span class="mastery-label">Seen</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard" id="flashcard">
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <div class="fc-question" id="fc-question">?</div>
+              <div class="fc-hint">Tap to reveal</div>
+            </div>
+            <div class="flashcard-back">
+              <div class="fc-question small" id="fc-q-back"></div>
+              <div class="fc-answer" id="fc-answer">?</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-nav">
+          <button class="btn btn-ghost" type="button" id="fc-prev">Previous</button>
+          <span class="fc-progress" id="fc-progress">1 / 30</span>
+          <button class="btn btn-primary" type="button" id="fc-next">Next</button>
+        </div>
+      </div>
+    </section>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/learn.js"></script>
+{% endblock %}

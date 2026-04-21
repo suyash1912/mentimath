@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+{% block title %}MentiMath - Mental Math Speed Trainer for SSC CGL{% endblock %}
+{% block body_page %}landing{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/landing.css">
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">
+        <span class="badge badge-amber">Built for SSC CGL aspirants</span>
+        <span class="hero-signal">Adaptive speed drills with a premium HUD feel</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line-1">Train your mind like</span>
+        <span class="line-2">a control room under pressure.</span>
+      </h1>
+
+      <p class="hero-sub">
+        MentiMath V2 turns mental math practice into a live performance system: reactive drills, cinematic analytics,
+        and a memory library built for exam speed.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/playground" class="btn btn-primary">Launch Playground</a>
+        <a href="/learn" class="btn btn-ghost">Open Reference Library</a>
+      </div>
+
+      <div class="hero-scroll">
+        <span class="scroll-pill">Scroll to enter the training deck</span>
+      </div>
+    </div>
+
+    <div class="hero-panel glass-card">
+      <div class="panel-head">
+        <span class="section-chip">Live Mission Feed</span>
+        <span class="panel-status">System Ready</span>
+      </div>
+      <div class="panel-stack">
+        <div class="panel-row">
+          <span class="panel-label">Question Engine</span>
+          <span class="panel-value">Bias-free generation</span>
+        </div>
+        <div class="panel-row">
+          <span class="panel-label">Mode Profile</span>
+          <span class="panel-value">Easy / Medium / Beast</span>
+        </div>
+        <div class="panel-row">
+          <span class="panel-label">Feedback Loop</span>
+          <span class="panel-value">Timing, readiness, review</span>
+        </div>
+        <div class="panel-row">
+          <span class="panel-label">Memory Deck</span>
+          <span class="panel-value">Tables, powers, roots</span>
+        </div>
+      </div>
+      <div class="panel-orbit">
+        <span class="orbit-ring orbit-ring-1"></span>
+        <span class="orbit-ring orbit-ring-2"></span>
+        <span class="orbit-core"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span class="divider-shine"></span></div>
+
+<section class="stats-bar">
+  <div class="stats-grid">
+    <article class="stat-card glass-card">
+      <span class="stat-num" data-target="50000" data-suffix="+">0</span>
+      <span class="stat-label">Questions generated daily</span>
+    </article>
+    <article class="stat-card glass-card">
+      <span class="stat-num" data-target="9">0</span>
+      <span class="stat-label">Topic categories</span>
+    </article>
+    <article class="stat-card glass-card">
+      <span class="stat-num" data-target="3">0</span>
+      <span class="stat-label">Difficulty modes</span>
+    </article>
+    <article class="stat-card glass-card">
+      <span class="stat-num" data-target="100" data-suffix="%">0</span>
+      <span class="stat-label">Free core training access</span>
+    </article>
+  </div>
+</section>
+
+<div class="section-divider"><span class="divider-shine"></span></div>
+
+<section class="major-section">
+  <div class="section-heading">
+    <span class="badge badge-cyan">Why MentiMath</span>
+    <h2>Premium training loops for students who need speed, not fluff.</h2>
+    <p>Every interaction is tuned to make arithmetic feel responsive, trackable, and worth coming back to every day.</p>
+  </div>
+
+  <div class="features-grid">
+    <article class="feature-card glass-card">
+      <div class="card-shine"></div>
+      <div class="feature-icon">01</div>
+      <h3>Zero round-number bias</h3>
+      <p>The engine avoids lazy operand patterns, so your practice looks closer to the actual pressure of the exam.</p>
+    </article>
+    <article class="feature-card glass-card">
+      <div class="card-shine"></div>
+      <div class="feature-icon">02</div>
+      <h3>Plausible distractors</h3>
+      <p>Wrong answers feel believable, forcing actual computation instead of easy elimination.</p>
+    </article>
+    <article class="feature-card glass-card">
+      <div class="card-shine"></div>
+      <div class="feature-icon">03</div>
+      <h3>Reactive analytics</h3>
+      <p>Every session returns timing, readiness, misses, and pacing signals fast enough to shape your next round.</p>
+    </article>
+    <article class="feature-card glass-card">
+      <div class="card-shine"></div>
+      <div class="feature-icon">04</div>
+      <h3>Beast-mode simplification</h3>
+      <p>Harder drills go beyond bigger numbers and into expressions that mimic competitive exam friction.</p>
+    </article>
+    <article class="feature-card glass-card">
+      <div class="card-shine"></div>
+      <div class="feature-icon">05</div>
+      <h3>Memory library with recall mode</h3>
+      <p>Tables, squares, cubes, and roots are available as both reference grids and flashcards.</p>
+    </article>
+    <article class="feature-card glass-card">
+      <div class="card-shine"></div>
+      <div class="feature-icon">06</div>
+      <h3>Premium sensory feedback</h3>
+      <p>Motion, score reveals, and responsive UI cues make every correct answer feel earned.</p>
+    </article>
+  </div>
+</section>
+
+<div class="section-divider"><span class="divider-shine"></span></div>
+
+<section class="major-section steps-shell">
+  <div class="section-heading">
+    <span class="badge badge-purple">How It Works</span>
+    <h2>Three moves from idle practice to active competition mode.</h2>
+    <p>The flow is simple on purpose: set intent, solve under pressure, and review with enough clarity to improve fast.</p>
+  </div>
+
+  <div class="steps-line-wrap" aria-hidden="true">
+    <svg class="steps-line" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path id="steps-connector" d="M110 60 C260 20, 340 20, 490 60 S740 100, 890 60 S1020 20, 1090 60"></path>
+    </svg>
+  </div>
+
+  <div class="steps-grid">
+    <article class="step-card glass-card">
+      <div class="step-number">01</div>
+      <h3>Choose the training lane</h3>
+      <p>Select topic, difficulty, count, and answer mode based on whether you need speed, accuracy, or both.</p>
+    </article>
+    <article class="step-card glass-card">
+      <div class="step-number">02</div>
+      <h3>Solve with a live HUD</h3>
+      <p>Questions arrive with timing pressure, immediate feedback, and motion that keeps focus locked in.</p>
+    </article>
+    <article class="step-card glass-card">
+      <div class="step-number">03</div>
+      <h3>Review with intent</h3>
+      <p>Finish with a readiness score, pacing breakdown, and wrong-question review you can act on immediately.</p>
+    </article>
+  </div>
+</section>
+
+<div class="section-divider"><span class="divider-shine"></span></div>
+
+<section class="topics-showcase">
+  <div class="section-heading compact">
+    <span class="badge badge-amber">Topic Deck</span>
+    <h2>Every core arithmetic lane you need for daily repetition.</h2>
+  </div>
+
+  <div class="topics-grid">
+    <a href="/playground?topic=addition" class="topic-chip">
+      <div class="card-shine"></div>
+      <span class="topic-chip-title">Addition</span>
+      <span class="topic-chip-meta">Fast accumulation drills</span>
+    </a>
+    <a href="/playground?topic=subtraction" class="topic-chip">
+      <div class="card-shine"></div>
+      <span class="topic-chip-title">Subtraction</span>
+      <span class="topic-chip-meta">Clean difference recall</span>
+    </a>
+    <a href="/playground?topic=multiplication" class="topic-chip">
+      <div class="card-shine"></div>
+      <span class="topic-chip-title">Multiplication</span>
+      <span class="topic-chip-meta">Speed and pattern memory</span>
+    </a>
+    <a href="/playground?topic=division" class="topic-chip">
+      <div class="card-shine"></div>
+      <span class="topic-chip-title">Division</span>
+      <span class="topic-chip-meta">Controlled quotient drills</span>
+    </a>
+    <a href="/playground?topic=percentage" class="topic-chip">
+      <div class="card-shine"></div>
+      <span class="topic-chip-title">Percentage</span>
+      <span class="topic-chip-meta">Exam-relevant percentage moves</span>
+    </a>
+    <a href="/playground?topic=square_roots" class="topic-chip">
+      <div class="card-shine"></div>
+      <span class="topic-chip-title">Square Roots</span>
+      <span class="topic-chip-meta">Perfect and near-perfect roots</span>
+    </a>
+    <a href="/playground?topic=cube_roots" class="topic-chip">
+      <div class="card-shine"></div>
+      <span class="topic-chip-title">Cube Roots</span>
+      <span class="topic-chip-meta">Fast cube recognition</span>
+    </a>
+    <a href="/playground?topic=tables" class="topic-chip">
+      <div class="card-shine"></div>
+      <span class="topic-chip-title">Tables</span>
+      <span class="topic-chip-meta">Foundational recall acceleration</span>
+    </a>
+    <a href="/playground?topic=arithmetic" class="topic-chip">
+      <div class="card-shine"></div>
+      <span class="topic-chip-title">Arithmetic Mix</span>
+      <span class="topic-chip-meta">Combined simplification pressure</span>
+    </a>
+  </div>
+</section>
+
+<div class="section-divider"><span class="divider-shine"></span></div>
+
+<section class="major-section">
+  <div class="section-heading">
+    <span class="badge badge-green">Student Signal</span>
+    <h2>When the interface feels premium, practice starts feeling serious.</h2>
+    <p>Students do not just need more questions. They need a system that makes repetition feel rewarding enough to sustain.</p>
+  </div>
+
+  <div class="testimonials-track">
+    <article class="testi-card glass-card">
+      <div class="card-shine"></div>
+      <span class="testi-stars">Five-star drill loop</span>
+      <p>"The Beast arithmetic flow is the first one that felt like exam pressure instead of random app practice."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RK</div>
+        <div>
+          <div class="testi-name">Rahul Kumar</div>
+          <div class="testi-role">SSC CGL aspirant</div>
+        </div>
+      </div>
+    </article>
+    <article class="testi-card glass-card">
+      <div class="card-shine"></div>
+      <span class="testi-stars">Five-star drill loop</span>
+      <p>"The timing feedback finally exposed where I was slow. That made revision much more targeted."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PS</div>
+        <div>
+          <div class="testi-name">Priya Sharma</div>
+          <div class="testi-role">Competitive exam student</div>
+        </div>
+      </div>
+    </article>
+    <article class="testi-card glass-card">
+      <div class="card-shine"></div>
+      <span class="testi-stars">Five-star drill loop</span>
+      <p>"The reference library and flashcards are clean enough that I actually use them between mock tests."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AM</div>
+        <div>
+          <div class="testi-name">Ankit Mishra</div>
+          <div class="testi-role">Aptitude prep learner</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="section-divider"><span class="divider-shine"></span></div>
+
+<section class="cta-section">
+  <div class="cta-shell glass-card">
+    <span class="badge badge-amber">Ready to deploy?</span>
+    <h2>Open the training deck and start stacking accurate seconds.</h2>
+    <p>The backend is already sharp. Now the frontend feels worthy of the engine behind it.</p>
+    <div class="cta-actions">
+      <a href="/playground" class="btn btn-primary">Start a Drill Session</a>
+      <a href="/learn" class="btn btn-ghost">Study the Memory Library</a>
+    </div>
+  </div>
+</section>
+
+<footer class="landing-footer">
+  <span>MentiMath V2</span>
+  <span>Premium drill UX for competitive arithmetic training</span>
+</footer>
+{% endblock %}
